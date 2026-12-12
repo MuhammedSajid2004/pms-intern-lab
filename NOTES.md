@@ -31,9 +31,10 @@ The booking allowed checkout before check-in and also allowed same-day check-in 
 This checks the check-in and checkout dates, makes sure the stay is not more than 30 nights, and returns validation errors for invalid dates. The booking window also checks that the check-in date is not more than 365 days ahead and uses the Asia/Kolkata date as today instead of UTC.
 
 ### D3. apps/api/src/bookings/booking.service.ts (concurrent booking)
+This has 4 steps.They are:
 
+**1. Adding Transaction Database**
 The problem is that two users can try to book the same room at the same time. Both users may see the room as available before either booking is inserted. This can cause a database error.
-
 To solve this, the booking operations are placed inside a transaction. The relevant `this.db` references inside the transaction are changed to `tx`.
 
 ```ts
