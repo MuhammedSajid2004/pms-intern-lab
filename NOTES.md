@@ -34,6 +34,7 @@ This checks the check-in and checkout dates, makes sure the stay is not more tha
 This has 4 steps.They are:
 
 **1. Adding Transaction Database**
+
 The problem is that two users can try to book the same room at the same time. Both users may see the room as available before either booking is inserted. This can cause a database error.
 To solve this, the booking operations are placed inside a transaction. The relevant `this.db` references inside the transaction are changed to `tx`.
 
