@@ -13,7 +13,7 @@ a.from < b.to && b.from < a.to
 
 ### D2. apps/api/src/bookings/bookings.controller.ts (checkout before check-in)
 
-The booking allowed checkout before check-in and also allowed same-day check-in and checkout. To solve this, validation is added to check the dates before sending the request to the database.The ".superRefine()" is added after the "createBookingInput" schema:
+The booking allowed checkout before check-in and also allowed same-day check-in and checkout. To solve this, validation is added to check the dates before sending the request to the database.The ".superRefine()" is added after the "createBookingInput" schema(pacakges/contracts/src/index.ts):
 
 ```ts
 .superRefine((d, ctx) =>
